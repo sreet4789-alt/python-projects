@@ -1,0 +1,67 @@
+import json
+try:
+    with open("student.json","r",)as file:
+     students=json.load(file)
+except FileNotFoundError:
+    print("File not found!")
+    students=[]
+except json.JSONDecodeError:
+    print("Invaild Json fail")
+    students=[]
+# new student 
+new_student={
+    "id":3,"name":"Ravi","marks":60
+}
+if not any((s["id"])==new_student["id"] for s in students):
+    students.append(new_student)
+    print("Student added!")
+else:
+    print("ID already exists !")
+
+with open("student.json", "w")as file:
+    json.dump(students,file,indent=4)
+for student in students:
+    print(student["id"],student["name"],student["marks"])
+student_id=int(input("Enter student Id"))
+
+found=False
+#for use to output id name marks 
+for student in students:
+    if student["id"] == student_id:
+        print("Student Found!")
+        print(student["name"])
+        print(student["marks"])
+        found=True
+        break
+
+if not found:
+    print("Student Not Found!")
+#this code use for ask youser to add update marks 
+student_id=int(input("Enter student Id:"))
+found=False
+for student in students:
+    if student["id"] == student_id:
+        new_marks=int(input("Enter new marks:"))
+        student["marks"]=new_marks
+        found=True
+        print("Marks updated!")
+        print(student)
+        break
+    
+if not found:
+    print("student not found!")
+#save updated data
+with open("student.json","w",)as file:
+    json.dump(students,file,indent=4)
+# this is final feature--delete student 
+student_id=int(input("Enter student id to delete: "))
+for student in students:
+    if student["id"] ==student_id:
+        students.remove(student)
+        print("Student deleted!")
+        break
+else:
+    print("student not found !")
+# save changes
+with open("student.json","w") as file:
+    json.dump(students,file,indent=4)
